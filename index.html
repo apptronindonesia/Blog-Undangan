@@ -335,13 +335,26 @@
       color: var(--gold);
     }
 
-    .motto {
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-      margin-top: 8px;
-      font-size: 1rem;
+        .motto {
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-top: 12px;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
+
+    .motto .motto-merah {
+      color: #ef4444;
+      font-size: 1.18rem;
+    }
+
+    .motto .motto-kuning {
+      color: #facc15;
+      font-size: 1.18rem;
+    }
+
 
     footer {
       font-size: 0.82rem;
@@ -379,7 +392,10 @@
       <h2>Undangan Resmi</h2>
       <p>Salam Solidaritas, Salam Satu Aspal.</p>
       <p>Dengan hormat, kami keluarga besar <span class="highlight">BRC (Bekasi Raya Community)</span> mengundang seluruh rekan-rekan <span class="highlight">All URC</span> untuk hadir dan memeriahkan acara <span class="highlight">Anniversary BRC yang ke-6th</span>.</p>
-      <div class="motto">BERSATU KITA KUAT, BERSAMA KITA HEBAT</div>
+            <div class="motto">
+        <span class="motto-merah">BERSATU KITA KUAT</span>
+        <span class="motto-kuning">BERSAMA KITA HEBAT</span>
+      </div>
     </div>
     <!-- VIDEO UNDANGAN -->
     <div class="card">
