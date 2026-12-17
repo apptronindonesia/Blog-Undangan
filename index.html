@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Digital</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --card: #1a1a1d;
+      --text: #f3f3f3;
+      --muted: #a1a1aa;
+      --gold: #d4af37;
+      --border: #2c2c31;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Layar Pembuka (Cover) */
+    #cover {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #232329, #0b0b0c);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    h1.title {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .guest-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 14px 24px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      min-width: 240px;
+    }
+    .guest-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .guest-box strong {
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    /* Tombol */
+    .btn {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    /* Konten Utama */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      text-align: center;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+    p { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .cd-item {
+      background: #121214;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 6px;
+    }
+    .cd-item span {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .cd-item small {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Form RSVP */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      margin-top: 16px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #121214;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    #rsvp-status {
+      font-size: 0.9rem;
+      margin-top: 10px;
+      text-align: center;
+      color: var(--gold);
+    }
+    footer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER DEPAN -->
+  <div id="cover">
+    <div class="subtitle">Undangan Spesial</div>
+    <h1 class="title">Nama Acara / Mempelai</h1>
+    <div class="guest-box">
+      <span>Kepada Yth. Bapak/Ibu/Saudara/i</span>
+      <strong id="guest-name">Tamu Undangan</strong>
+    </div>
+    <button class="btn" onclick="openInvitation()">Buka Undangan</button>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <div class="container">
+    <div class="card">
+      <div class="subtitle">Save The Date</div>
+      <h2>Detail Acara</h2>
+      <p>Dengan penuh rasa syukur, kami mengundang Anda untuk hadir dalam acara kami yang insyaAllah akan dilaksanakan pada:</p>
+      <p><strong style="color:#fff;">Sabtu, 20 Februari 2027</strong><br>Pukul 09.00 WIB – Selesai</p>
+      <p><strong style="color:#fff;">Lokasi Acara</strong><br>Jl. Contoh Alamat No. 123, Bogor / Jakarta</p>
+      <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener">Buka Google Maps</a>
+
+      <div class="countdown">
+        <div class="cd-item"><span id="days">00</span><small>Hari</small></div>
+        <div class="cd-item"><span id="hours">00</span><small>Jam</small></div>
+        <div class="cd-item"><span id="minutes">00</span><small>Menit</small></div>
+        <div class="cd-item"><span id="seconds">00</span><small>Detik</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Konfirmasi Kehadiran (RSVP)</h2>
+      <p>Mohon kesediaannya untuk mengonfirmasi kehadiran serta memberikan doa/ucapan.</p>
+      <form id="rsvp-form">
+        <input type="text" id="nama" placeholder="Nama Anda" required />
+        <select id="kehadiran" required>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+          <option value="Masih Ragu">Masih Ragu</option>
+        </select>
+        <textarea id="ucapan" rows="3" placeholder="Tulis ucapan atau doa..." required></textarea>
+        <button type="submit" class="btn">Kirim Konfirmasi</button>
+      </form>
+      <div id="rsvp-status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tanda Kasih (Opsional)</h2>
+      <p>Bank BCA — <strong>1234567890</strong><br>a.n. Nama Penerima</p>
+      <button class="btn btn-outline" onclick="copyText('1234567890')">Salin No. Rekening</button>
+    </div>
+
+    <footer>
+      Terima kasih atas doa dan kehadirannya.
+    </footer>
+  </div>
+
+  <!-- Opsional: Audio latar (ganti src dengan link file mp3 di repo GitHub kamu) -->
+  <!-- <audio id="bg-music" loop src="musik.mp3"></audio> -->
+
+  <script>
+    // 1. Ambil nama tamu dari URL (?to=Nama+Tamu)
+    const params = new URLSearchParams(window.location.search);
+    const guest = params.get("to");
+    if (guest) {
+      const cleanName = guest.replace(/\+/g, " ");
+      document.getElementById("guest-name").textContent = cleanName;
+      document.getElementById("nama").value = cleanName;
+    }
+
+    // 2. Fungsi buka undangan
+    function openInvitation() {
+      document.getElementById("cover").classList.add("hidden");
+      const music = document.getElementById("bg-music");
+      if (music) music.play().catch(() => {});
+    }
+
+    // 3. Countdown Timer (sesuaikan tanggal acara)
+    const targetDate = new Date("Feb 20, 2027 09:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("minutes").textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("seconds").textContent = Math.floor((diff % (1000 * 60)) / 1000);
+    }, 1000);
+
+    // 4. Salin Rekening
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Nomor rekening berhasil disalin: " + text);
+      });
+    }
+
+    // 5. Kirim RSVP (Sementara simulasi; nanti ganti URL dengan Web App Google Apps Script kamu)
+    const SCRIPT_URL = ""; // Tempel URL /exec dari Google Apps Script di sini
+    document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("rsvp-status");
+      status.textContent = "Mengirim...";
+
+      const data = {
+        nama: document.getElementById("nama").value,
+        kehadiran: document.getElementById("kehadiran").value,
+        ucapan: document.getElementById("ucapan").value
+      };
+
+      if (!SCRIPT_URL) {
+        status.textContent = "Konfirmasi tercatat (mode demo). Sambungkan SCRIPT_URL ke Google Sheets.";
+        e.target.reset();
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        status.textContent = "Terima kasih, konfirmasi kamu sudah terkirim!";
+        e.target.reset();
+      } catch (err) {
+        status.textContent = "Gagal mengirim, silakan coba lagi.";
+      }
+    });
+  </script>
+</body>
+</html>
