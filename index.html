@@ -3,18 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Digital</title>
+  <title>Anniversary BRC ke-6th — Bekasi Raya Community</title>
   <style>
     :root {
-      --bg: #0f0f10;
-      --card: #1a1a1d;
+      --bg: #0c0c0e;
+      --card: #16161a;
       --text: #f3f3f3;
       --muted: #a1a1aa;
       --gold: #d4af37;
-      --border: #2c2c31;
+      --red: #dc2626;
+      --border: #2a2a30;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
@@ -27,7 +33,7 @@
     #cover {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, #232329, #0b0b0c);
+      background: radial-gradient(circle at top, #271313, #0a0a0c 65%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -37,36 +43,56 @@
       z-index: 999;
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
+
     #cover.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    .subtitle {
-      font-size: 0.85rem;
-      letter-spacing: 3px;
+
+    .badge {
+      display: inline-block;
+      background: rgba(220, 38, 38, 0.15);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
+
     h1.title {
-      font-size: 2.2rem;
-      margin-bottom: 20px;
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
       color: #fff;
     }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
     .guest-box {
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 14px 24px;
       border-radius: 12px;
       margin-bottom: 28px;
-      min-width: 240px;
+      min-width: 260px;
     }
+
     .guest-box span {
       display: block;
       font-size: 0.85rem;
       color: var(--muted);
     }
+
     .guest-box strong {
       font-size: 1.2rem;
       color: var(--gold);
@@ -74,10 +100,10 @@
 
     /* Tombol */
     .btn {
-      background: var(--gold);
-      color: #111;
+      background: linear-gradient(135deg, var(--red), #b91c1c);
+      color: #fff;
       border: none;
-      padding: 12px 28px;
+      padding: 13px 28px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.95rem;
@@ -86,57 +112,171 @@
       display: inline-block;
       transition: transform 0.2s, opacity 0.2s;
     }
-    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111;
+    }
+
     .btn-outline {
       background: transparent;
       color: var(--gold);
       border: 1px solid var(--gold);
     }
 
+    /* Tombol Musik Mengambang */
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.2rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    #music-btn.show {
+      display: flex;
+    }
+
     /* Konten Utama */
     .container {
       max-width: 600px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 36px 18px 80px;
       text-align: center;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px 20px;
-      margin-bottom: 24px;
+      padding: 26px 20px;
+      margin-bottom: 20px;
     }
-    h2 {
+
+    .subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
       color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #fff;
       font-size: 1.35rem;
       margin-bottom: 12px;
     }
-    p { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Video */
+    .video-wrap {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
     /* Countdown */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
+
     .cd-item {
-      background: #121214;
+      background: #0f0f12;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 6px;
     }
+
     .cd-item span {
       display: block;
       font-size: 1.4rem;
       font-weight: 700;
       color: var(--gold);
     }
+
     .cd-item small {
       font-size: 0.7rem;
       color: var(--muted);
       text-transform: uppercase;
+    }
+
+    /* Kontak Panitia */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .contact-item {
+      background: #0f0f12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .contact-info strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .contact-info small {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     /* Form RSVP */
@@ -147,9 +287,10 @@
       text-align: left;
       margin-top: 16px;
     }
+
     input, select, textarea {
       width: 100%;
-      background: #121214;
+      background: #0f0f12;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 12px;
@@ -157,20 +298,31 @@
       font-size: 0.95rem;
       font-family: inherit;
     }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--gold);
     }
+
     #rsvp-status {
       font-size: 0.9rem;
       margin-top: 10px;
       text-align: center;
       color: var(--gold);
     }
+
+    .motto {
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
     footer {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 20px;
+      margin-top: 24px;
     }
   </style>
 </head>
@@ -178,24 +330,63 @@
 
   <!-- COVER DEPAN -->
   <div id="cover">
-    <div class="subtitle">Undangan Spesial</div>
-    <h1 class="title">Nama Acara / Mempelai</h1>
+    <div class="badge">6th Anniversary</div>
+    <h1 class="title">BRC<br>Bekasi Raya Community</h1>
+    <div class="tagline">Salam Solidaritas • Salam Satu Aspal</div>
     <div class="guest-box">
-      <span>Kepada Yth. Bapak/Ibu/Saudara/i</span>
-      <strong id="guest-name">Tamu Undangan</strong>
+      <span>Kepada Yth.</span>
+      <strong id="guest-name">Seluruh All URC</strong>
     </div>
     <button class="btn" onclick="openInvitation()">Buka Undangan</button>
   </div>
 
+  <!-- TOMBOL MUSIK -->
+  <button id="music-btn" onclick="toggleMusic()" title="Putar / Jeda Musik">🔊</button>
+  <audio id="bg-music" loop src="lagu.mp3"></audio>
+
   <!-- KONTEN UTAMA -->
   <div class="container">
+    <!-- SAMBUTAN -->
+    <div class="card">
+      <div class="subtitle">Assalamualaikum Wr. Wb.</div>
+      <h2>Undangan Resmi</h2>
+      <p>Salam Solidaritas, Salam Satu Aspal.</p>
+      <p>Dengan hormat, kami keluarga besar <span class="highlight">BRC (Bekasi Raya Community)</span> mengundang seluruh rekan-rekan <span class="highlight">All URC</span> untuk hadir dan memeriahkan acara <span class="highlight">Anniversary BRC yang ke-6th</span>.</p>
+      <div class="motto">BERSATU KITA KUAT, BERSAMA KITA HEBAT</div>
+    </div>
+
+    <!-- VIDEO UNDANGAN -->
+    <div class="card">
+      <div class="subtitle">Cuplikan Acara</div>
+      <h2>Video Anniversary BRC ke-6th</h2>
+      <div class="video-wrap" style="aspect-ratio: 9 / 16; max-width: 340px; margin: 12px auto 0;">
+        <iframe
+          src="https://www.youtube.com/embed/fQgldr4oQqc"
+          title="Video Anniversary BRC ke-6th"
+          style="width: 100%; height: 100%; border: 0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- DETAIL ACARA & COUNTDOWN -->
     <div class="card">
       <div class="subtitle">Save The Date</div>
-      <h2>Detail Acara</h2>
-      <p>Dengan penuh rasa syukur, kami mengundang Anda untuk hadir dalam acara kami yang insyaAllah akan dilaksanakan pada:</p>
-      <p><strong style="color:#fff;">Sabtu, 20 Februari 2027</strong><br>Pukul 09.00 WIB – Selesai</p>
-      <p><strong style="color:#fff;">Lokasi Acara</strong><br>Jl. Contoh Alamat No. 123, Bogor / Jakarta</p>
-      <a class="btn btn-outline" href="https://maps.google.com" target="_blank" rel="noopener">Buka Google Maps</a>
+      <h2>Waktu &amp; Lokasi</h2>
+      <p>
+        <span class="highlight">Hari / Tanggal:</span><br>
+        Sabtu, 26 Desember 2026
+      </p>
+      <p>
+        <span class="highlight">Waktu:</span><br>
+        14.00 WIB – Selesai
+      </p>
+      <p>
+        <span class="highlight">Tempat:</span><br>
+        Pantai Samudera Baru, Karawang
+      </p>
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/LnE5PYZYj7W4Sgkg9?g_st=ac" target="_blank" rel="noopener">Buka Lokasi Google Maps</a>
 
       <div class="countdown">
         <div class="cd-item"><span id="days">00</span><small>Hari</small></div>
@@ -205,38 +396,54 @@
       </div>
     </div>
 
+    <!-- KONTAK PANITIA -->
     <div class="card">
+      <div class="subtitle">Informasi &amp; Konfirmasi</div>
+      <h2>Narahubung Panitia</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-info">
+            <strong>Solihin</strong>
+            <small>Ketua Panitia Anniversary BRC ke-6th</small>
+          </div>
+          <a class="btn-wa" href="https://wa.me/6287713765952?text=Assalamualaikum%2C%20salam%20satu%20aspal.%20Izin%20konfirmasi%20Anniversary%20BRC%20ke-6th" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-info">
+            <strong>Aray</strong>
+            <small>Ketua Umum BRC</small>
+          </div>
+          <a class="btn-wa" href="https://wa.me/6281289661051?text=Assalamualaikum%2C%20salam%20satu%20aspal.%20Izin%20konfirmasi%20Anniversary%20BRC%20ke-6th" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RSVP & UCAPAN -->
+    <div class="card">
+      <div class="subtitle">Buku Tamu</div>
       <h2>Konfirmasi Kehadiran (RSVP)</h2>
-      <p>Mohon kesediaannya untuk mengonfirmasi kehadiran serta memberikan doa/ucapan.</p>
+      <p>Silakan isi konfirmasi kehadiran atau kirim ucapan untuk Anniversary BRC ke-6th.</p>
       <form id="rsvp-form">
-        <input type="text" id="nama" placeholder="Nama Anda" required />
+        <input type="text" id="nama" placeholder="Nama / Perwakilan Komunitas" required />
         <select id="kehadiran" required>
-          <option value="Hadir">Hadir</option>
-          <option value="Tidak Hadir">Tidak Hadir</option>
-          <option value="Masih Ragu">Masih Ragu</option>
+          <option value="Hadir">Siap Hadir</option>
+          <option value="Tidak Hadir">Belum Bisa Hadir</option>
+          <option value="Masih Ragu">InsyaAllah Diusahakan</option>
         </select>
-        <textarea id="ucapan" rows="3" placeholder="Tulis ucapan atau doa..." required></textarea>
+        <textarea id="ucapan" rows="3" placeholder="Tulis ucapan &amp; doa terbaik untuk BRC..." required></textarea>
         <button type="submit" class="btn">Kirim Konfirmasi</button>
       </form>
       <div id="rsvp-status"></div>
     </div>
 
-    <div class="card">
-      <h2>Tanda Kasih (Opsional)</h2>
-      <p>Bank BCA — <strong>1234567890</strong><br>a.n. Nama Penerima</p>
-      <button class="btn btn-outline" onclick="copyText('1234567890')">Salin No. Rekening</button>
-    </div>
-
     <footer>
-      Terima kasih atas doa dan kehadirannya.
+      Pengurus BRC &amp; Panitia Pelaksana Anniversary BRC ke-6th<br>
+      Terima kasih.
     </footer>
   </div>
 
-  <!-- Opsional: Audio latar (ganti src dengan link file mp3 di repo GitHub kamu) -->
-  <!-- <audio id="bg-music" loop src="musik.mp3"></audio> -->
-
   <script>
-    // 1. Ambil nama tamu dari URL (?to=Nama+Tamu)
+    // 1. Nama tamu dinamis dari URL (?to=Nama+Tamu)
     const params = new URLSearchParams(window.location.search);
     const guest = params.get("to");
     if (guest) {
@@ -245,35 +452,56 @@
       document.getElementById("nama").value = cleanName;
     }
 
-    // 2. Fungsi buka undangan
+    // 2. Buka undangan & mulai musik otomatis
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    let isPlaying = false;
+
     function openInvitation() {
       document.getElementById("cover").classList.add("hidden");
-      const music = document.getElementById("bg-music");
-      if (music) music.play().catch(() => {});
-    }
-
-    // 3. Countdown Timer (sesuaikan tanggal acara)
-    const targetDate = new Date("Feb 20, 2027 09:00:00").getTime();
-    setInterval(() => {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
-      if (diff <= 0) return;
-
-      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-      document.getElementById("hours").textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      document.getElementById("minutes").textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      document.getElementById("seconds").textContent = Math.floor((diff % (1000 * 60)) / 1000);
-    }, 1000);
-
-    // 4. Salin Rekening
-    function copyText(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Nomor rekening berhasil disalin: " + text);
+      musicBtn.classList.add("show");
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "🔊";
+      }).catch(() => {
+        isPlaying = false;
+        musicBtn.textContent = "🔇";
       });
     }
 
-    // 5. Kirim RSVP (Sementara simulasi; nanti ganti URL dengan Web App Google Apps Script kamu)
-    const SCRIPT_URL = ""; // Tempel URL /exec dari Google Apps Script di sini
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🔇";
+      } else {
+        music.play().then(() => {
+          isPlaying = true;
+          musicBtn.textContent = "🔊";
+        }).catch(() => {});
+      }
+    }
+
+    // 3. Countdown ke Sabtu, 26 Desember 2026 pukul 14.00 WIB
+    const targetDate = new Date("Dec 26, 2026 14:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+      document.getElementById("days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, "0");
+    }, 1000);
+
+    // 4. Form RSVP (Hubungkan ke Google Apps Script kalau mau masuk otomatis ke Sheets)
+    const SCRIPT_URL = "";
     document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = document.getElementById("rsvp-status");
@@ -286,7 +514,7 @@
       };
 
       if (!SCRIPT_URL) {
-        status.textContent = "Konfirmasi tercatat (mode demo). Sambungkan SCRIPT_URL ke Google Sheets.";
+        status.textContent = "Konfirmasi tercatat (mode demo). Untuk masuk otomatis ke data panitia, sambungkan SCRIPT_URL Google Sheets.";
         e.target.reset();
         return;
       }
@@ -298,7 +526,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data)
         });
-        status.textContent = "Terima kasih, konfirmasi kamu sudah terkirim!";
+        status.textContent = "Terima kasih! Konfirmasi kamu sudah terkirim.";
         e.target.reset();
       } catch (err) {
         status.textContent = "Gagal mengirim, silakan coba lagi.";
