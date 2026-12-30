@@ -546,16 +546,17 @@
       display: none;
     }
 
-    /* Video YouTube */
+    /* Video YouTube Shorts (9:16 vertikal asli) */
     .video-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
       border-radius: var(--radius-md);
       overflow: hidden;
       background: #000;
       border: 1px solid var(--border);
-      margin: 14px 0 16px;
+      margin: 14px auto 16px;
     }
 
     .video-frame iframe {
@@ -890,15 +891,15 @@
 
       <div class="video-frame">
         <iframe
-          src="https://www.youtube.com/embed/Ab6T_18E3ho?rel=0"
-          title="JAYA PAC CIBINONG GRIB JAYA"
+        src="https://www.youtube.com/embed/SWTT2haI7iQ?rel=0"
+          title="PAC CIBINONG GRIB JAYA"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
         ></iframe>
       </div>
 
-      <a class="btn btn-primary" id="youtube-ext-link" href="https://youtu.be/Ab6T_18E3ho?is=s0GtAhtNd7OTizUR" target="_blank" rel="noopener noreferrer">
+   <a class="btn btn-primary" id="youtube-ext-link" href="https://youtube.com/shorts/SWTT2haI7iQ?is=a9Tn0C2ct3MRBV-9" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z" />
         </svg>
