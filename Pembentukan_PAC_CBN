@@ -9,12 +9,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Undangan Pelantikan &amp; Pengukuhan — PAC Cibinong GRIB JAYA" />
   <meta property="og:description" content="Penyerahan Surat Ketetapan, Pelantikan &amp; Pengukuhan Pengurus PAC Cibinong GRIB JAYA — Selasa, 5 Januari 2027, 14.00 WIB." />
-  <meta property="og:url" content="https://apptronindonesia.github.io/Blog-Undangan/PAC-CIBINONG-GRIB-JAYA/" />
-  <meta property="og:image" content="https://apptronindonesia.github.io/Blog-Undangan/PAC-CIBINONG-GRIB-JAYA/logo-pac-cibinong.png" />
+  <meta property="og:url" content="https://apptronindonesia.github.io/Blog-Undangan/pac-cibinong-grib-jaya/" />
+  <meta property="og:image" content="https://apptronindonesia.github.io/Blog-Undangan/pac-cibinong-grib-jaya/logo-pac-cibinong.png" />
 
-  <link rel="icon" type="image/png" href="PAC-CIBINONG-GRIB-JAYA/logo-pac-cibinong.png" />
+  <link rel="icon" type="image/png" href="pac-cibinong-grib-jaya/logo-pac-cibinong.png" />
   <noscript>
-    <meta http-equiv="refresh" content="0; url=PAC-CIBINONG-GRIB-JAYA/" />
+    <meta http-equiv="refresh" content="0; url=pac-cibinong-grib-jaya/" />
   </noscript>
   <style>
     body {
@@ -37,10 +37,10 @@
   </style>
   <script>
     // Arahkan otomatis ke folder undangan sambil mempertahankan parameter ?to=... dan #hash
-    window.location.replace("./PAC-CIBINONG-GRIB-JAYA/" + window.location.search + window.location.hash);
+    window.location.replace("./pac-cibinong-grib-jaya/" + window.location.search + window.location.hash);
   </script>
 </head>
 <body>
-  <p>Mengalihkan ke <a href="./PAC-CIBINONG-GRIB-JAYA/">Undangan PAC Cibinong GRIB JAYA</a>...</p>
+  <p>Mengalihkan ke <a href="./pac-cibinong-grib-jaya/">Undangan PAC Cibinong GRIB JAYA</a>...</p>
 </body>
 </html>
